@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import { Siteheader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Pretendard (SIL Open Font License 1.1) — npm 패키지 pretendard 1.3.9 의 가변 글꼴
+const dungGeunMo = localFont({
+  src: "./font/DungGeunMo.woff2",
+  variable: "--font-dungGeunMo",
+  weight: "45 920",
 });
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+/*const 내가지정한글씨체이름 = localFont({
+  src: "./font/글씨체파일이름",
+  variable: "--font-내가지정한글씨체이름",
+  weight: "45 920",
+});*/
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -19,11 +23,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="ko" className={`${dungGeunMo.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col leading-relaxed">
+        <Siteheader />
+        <main className="flex-1">{children}</main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }
