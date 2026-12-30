@@ -34,6 +34,7 @@ export default async function WorkDetailPage({
 
   return (
     <article>
+      {/*배경, 미리보기 영상 */}
       <div className="relative isolate overflow-hidden">
         {/* 배경: 흐린 그림 위에 검정 그라데이션 1장 또는 2장 */}
         <Image
@@ -115,20 +116,44 @@ export default async function WorkDetailPage({
             >
               <div className="flex gap-3">
                 <span className="w-16 shrink-0 text-meta-foreground">역할</span>
-                <span>{work.role.join(" | ")}</span>
+                <span>{work.role.join(" · ")}</span>
               </div>
               {work.tools.length > 0 && (
                 <div className="flex gap-3">
                   <span className="w-16 shrink-0 text-meta-foreground">
                     도구
                   </span>
-                  <span>{work.tools.join(" | ")}</span>
+                  <span>{work.tools.join(" · ")}</span>
                 </div>
               )}
             </div>
           </div>
         </div>
       </div>
+
+      {/*작업 이야기 */}
+      <section className="mt-10 px-4 lg:mt-12.5 lg:px-12">
+        <h2 className="text-xl leading-normal font-bold lg:text-2xl">
+          작업 이야기
+        </h2>
+        <div className="mt-4 grid gap-2.5 md:grid-cols-3">
+          {work.description.split("\n\n").map((paragraph) => {
+            const [label, body] = paragraph.split(": ");
+
+            return (
+              <div
+                key={label}
+                className="flex flex-col gap-2 rounded-md bg-foreground/10 p-6"
+              >
+                <p className="text-lg leading-tight font-bold text-primary">
+                  {label}
+                </p>
+                <p className="leading-relaxed">{body}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
     </article>
   );
 }
